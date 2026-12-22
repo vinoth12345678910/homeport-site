@@ -62,7 +62,7 @@ export default {
       path: '/auth/cli/poll',
       auth: 'none',
       who: 'The terminal that asked',
-      text: '<p>Ask again every <code>interval</code> seconds. <code>state</code> is <code>pending</code>, <code>allowed</code>, <code>denied</code> or <code>expired</code>. The answer <code>allowed</code> or <code>denied</code> is given once.</p>',
+      text: '<p>Ask again every <code>interval</code> seconds. <code>state</code> is <code>pending</code>, <code>allowed</code>, <code>denied</code> or <code>expired</code>. The answer <code>allowed</code> or <code>denied</code> is given once.</p><p>If the person changes their password after pressing Allow, the answer is <code>denied</code>.</p>',
       params: [['device_code', 'text', true, 'From the first call.']],
       cookies: ['save'],
       examples: [

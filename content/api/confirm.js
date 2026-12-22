@@ -5,7 +5,7 @@ export default {
   title: 'Confirm again',
   intro: `<p>Dangerous calls ask for your phone code again, or for your password when phone codes are off. A stolen session alone cannot do them.</p>
 <ul>
-<li><strong>Once every two hours in each session:</strong> delete an app, export variables, invite or remove people, change roles, rotate the encryption key, and change the domain, Cloudflare or GitHub settings.</li>
+<li><strong>Once every two hours in each session:</strong> delete an app, export variables, invite or remove people, change roles, rotate the encryption key, change the domain, Cloudflare or GitHub settings, and link the server to a central account service.</li>
 <li><strong>Every time:</strong> make somebody an owner, and turn off somebody's phone codes.</li>
 </ul>
 <p>API keys have no session, so they are never asked.</p>`,

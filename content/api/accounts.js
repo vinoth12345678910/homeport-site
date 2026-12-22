@@ -88,6 +88,7 @@ export default {
       auth: 'cookie',
       who: 'Anyone who is signed in',
       text: '<p>Send the cookie from sign-in. You get a new access token and a new cookie, and the old cookie stops working. Over HTTPS the cookie is called <code>__Host-refreshToken</code>.</p>',
+      params: [['refreshToken', 'cookie', true, 'Set by sign-in.']],
       cookies: ['send', 'save'],
       examples: [{
         title: 'New token',

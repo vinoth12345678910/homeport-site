@@ -7,7 +7,7 @@ export const app = {
   repo_url: 'https://github.com/you/my-shop.git',
   health_path: '/health',
   container_port: 3000,
-  host_port: like(3101),
+  host_port: like(4000),
   is_sentinel: false,
   project_id: null,
   user_id: 1,

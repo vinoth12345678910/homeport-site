@@ -39,7 +39,7 @@ for (const [name, body] of Object.entries(FAKES)) {
   fs.writeFileSync(path.join(root, 'bin', name), `#!/bin/sh\n${body}\n`, { mode: 0o755 })
 }
 
-const { HOST, HOMEPORT_API_KEY, ...inherited } = process.env
+const { HOMEPORT_HOST, HOMEPORT_API_KEY, ...inherited } = process.env
 const server = spawn(process.execPath, ['server.js'], {
   cwd: source,
   stdio: 'inherit',
