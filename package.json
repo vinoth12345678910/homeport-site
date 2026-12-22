@@ -1,0 +1,22 @@
+{
+  "name": "homeport-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The public website of Homeport: landing page, guide and API reference",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/dev.js",
+    "test-server": "node scripts/test-server.js",
+    "check:api": "node scripts/check-api.js",
+    "check:links": "node scripts/check-links.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bitter": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1"
+  }
+}
