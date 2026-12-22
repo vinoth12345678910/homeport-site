@@ -7,7 +7,7 @@ export default {
   intro: `<p>For scripts and CI, send a key in the <code>x-api-key</code> header in place of a token.</p>
 <ul>
 <li><strong>The server key</strong> is <code>HOMEPORT_API_KEY</code>, made at the first start and kept in <code>secrets.json</code> in the data folder. It is full owner access. Treat it like a root password. <code>homeport rotate-key</code> replaces it.</li>
-<li><strong>Your personal key</strong> is one you make yourself, in Settings or with the call below. It can do what you can do, except the calls that <a href="#confirm">ask you to confirm</a>. Changing your password deletes it.</li>
+<li><strong>Your personal key</strong> is one you make yourself, in Settings or with the call below. It can do what you can do, except the calls that <a href="#confirm">ask you to confirm</a> and those about how you sign in. Changing your password or turning on phone codes deletes it.</li>
 </ul>
 <p>Keys are never asked for a phone code.</p>`,
   calls: [
