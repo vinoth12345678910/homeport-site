@@ -79,7 +79,7 @@ export const upkeep = {
   summary: 'What Homeport stores is in one Docker volume called homeport-data.',
   body: `
 ${h2('upgrade', 'Upgrade')}
-${code(`npm install -g ${config.packageName}@latest\nhomeport up`)}
+${code(`npm install -g ${config.installFrom}\nhomeport up`)}
 <p>This builds the new version and replaces the Homeport container. Your data stays. Your apps are separate containers and keep running, but their domains go through Homeport, so those do not answer until it is back.</p>
 <p>Homeport remembers <code>--bind</code>. Give your other options again, such as <code>--port</code>, <code>--http-port</code>, <code>--allowed-hosts</code> or <code>--public-url</code>.</p>
 ${h2('backup', 'Back up')}

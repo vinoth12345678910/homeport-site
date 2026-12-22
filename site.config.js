@@ -2,6 +2,9 @@ export default {
   // The npm package. The command it installs is always `homeport`.
   packageName: 'homeport-cloud',
 
+  // What `npm install -g` gets. Once the package is on npm, this can be the package name.
+  installFrom: 'https://github.com/vinoth12345678910/Homeport/releases/latest/download/homeport-cloud.tgz',
+
   // Where a new Homeport answers on the machine it runs on.
   serverUrl: 'http://localhost:3000',
 

@@ -17,7 +17,7 @@ ${h2('need', 'What you need')}
 </ul>
 ${note('<p>Homeport starts and stops containers through Docker on this machine. Install it on a server whose users you trust.</p>')}
 ${h2('install', 'Install and start')}
-${code(`npm install -g ${config.packageName}\nhomeport up`)}
+${code(`npm install -g ${config.installFrom}\nhomeport up`)}
 <p>The package is called <code>${config.packageName}</code>. The command is <code>homeport</code>.</p>
 <p>The first start builds the Docker image. That takes a few minutes. Then Homeport asks for the name, email and password of the owner. That is ${to('owner', 'the next step')}.</p>
 ${output(`Starting Homeport (homeport) on ${server}.... ready!\n\n  Dashboard:  ${server}/homeport\n  Only this machine can open it. For your network: homeport up --bind 0.0.0.0`)}
@@ -71,7 +71,7 @@ export const cliSignIn = {
   body: `
 <p>The terminal where you ran the setup is already signed in. Do this later, or on another computer.</p>
 ${h2('login', 'Sign in')}
-${code(`npm install -g ${config.packageName}\nhomeport login ${server}`)}
+${code(`npm install -g ${config.installFrom}\nhomeport login ${server}`)}
 ${output(`Open this page, check that it shows the same code, and press Allow:
 
     ${server}/homeport/cli?code=BCDF-GHJK

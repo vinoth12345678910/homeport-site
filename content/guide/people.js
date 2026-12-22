@@ -42,7 +42,7 @@ ${h2('invite', 'Invite somebody')}
 ${note('<p><strong>The first invite switches your server to team rules.</strong> Production deploys by developers then wait for an owner. Variables you saved while working alone go to production only. Give one to previews in the app under Settings, Environment.</p>')}
 ${h2('join', 'Join with an invite')}
 <p>Open the link, choose a username and a password, and you are in. Or in the terminal, with the last part of the link:</p>
-${code(`npm install -g ${config.packageName}\nhomeport signup https://homeport.mycompany.com --invite INVITE_TOKEN`)}
+${code(`npm install -g ${config.installFrom}\nhomeport signup https://homeport.mycompany.com --invite INVITE_TOKEN`)}
 <p>The invited person has to be able to open your server: on your ${to('install', 'network')} or through a ${to('domain', 'domain')}.</p>
 ${h2('later', 'Later')}
 <ul>
