@@ -8,7 +8,7 @@ export const rollback = {
   summary: 'Going back starts an earlier image again. Nothing is built.',
   body: `
 ${h2('back', 'Go back yourself')}
-${code('homeport rollback my-shop                     # the version before this one')}
+${code('# to the version before this one\nhomeport rollback my-shop')}
 <p>Or in the dashboard: the app, <strong>Deployments</strong>, the menu of the version you want. Only owners can roll back.</p>
 <p>You can return to any earlier production version whose image is still on the server. Homeport keeps the newest five builds of an app, and always the live and the previous one.</p>
 ${h2('automatic', 'When Homeport goes back by itself')}
@@ -71,7 +71,7 @@ ${table('When you confirm again', ['Action', 'How often'], [
 <p>The two hours count for each session. The CLI asks too. API keys are never asked, so guard them well. See ${api('confirm', 'how it works in the API')}.</p>`,
 }
 
-const mounts = '-v homeport-data:/data -v "$PWD":/backup alpine'
+const run = 'docker run --rm -v homeport-data:/data -v "$PWD":/backup alpine'
 
 export const upkeep = {
   slug: 'upkeep',
@@ -84,12 +84,14 @@ ${code(`npm install -g ${config.packageName}@latest\nhomeport up`)}
 <p>Homeport remembers <code>--bind</code>. Give your other options again, such as <code>--port</code>, <code>--http-port</code>, <code>--allowed-hosts</code> or <code>--public-url</code>.</p>
 ${h2('backup', 'Back up')}
 <p>There is no backup command yet. Stop Homeport, copy the volume, and start it again:</p>
-${code(`homeport down\ndocker run --rm ${mounts} tar czf /backup/homeport-backup.tar.gz -C /data .\nhomeport up`)}
+${code(`homeport down\n${run} \\
+  tar czf /backup/homeport-backup.tar.gz -C /data .\nhomeport up`)}
 ${note('<p>The file holds your keys, accounts and variables. Whoever has it has everything. Keep it somewhere safe.</p>', 'careful')}
 <p>The databases of your apps are not in it. Back those up yourself.</p>
 ${h2('restore', 'Put a backup back')}
 <p>On a machine where the volume does not exist yet:</p>
-${code(`docker volume create homeport-data\ndocker run --rm ${mounts} tar xzf /backup/homeport-backup.tar.gz -C /data\nhomeport up`)}
+${code(`docker volume create homeport-data\n${run} \\
+  tar xzf /backup/homeport-backup.tar.gz -C /data\nhomeport up`)}
 <p>On a new machine, deploy each app again: the built images are not in the backup.</p>
 ${h2('delete-app', 'Delete one app')}
 <p>The dashboard and the CLI cannot do this yet. Use the API: ${api('delete-app', 'delete an app')}.</p>

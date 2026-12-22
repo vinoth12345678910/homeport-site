@@ -41,7 +41,7 @@ if (calls.length) {
     const list = $('.side-list')
     const a = links.get(current.id)
     if (list.scrollHeight > list.clientHeight) list.scrollTop = a.offsetTop - list.clientHeight / 2
-  }, { rootMargin: '-80px 0px -55% 0px' })
+  }, { rootMargin: '-120px 0px -55% 0px' })
   calls.forEach((c) => watcher.observe(c))
 }
 

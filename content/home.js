@@ -49,9 +49,9 @@ const limits = [
 function screenshots() {
   if (!config.screenshots.length) return '<!-- SCREENSHOTS: list them in site.config.js and they show up here -->'
   const figures = config.screenshots.map((s) => `<figure>
-    ${['dark', 'light'].map((theme) => `<img class="in-${theme}" src="${url(`screenshots/${s.name}-${theme}.webp`)}" width="${s.width}" height="${s.height}" alt="${esc(s.alt)}" loading="lazy" decoding="async">`).join('')}
+    ${['dark', 'light'].map((theme) => `<a class="in-${theme}" href="${url(`screenshots/${s.name}-${theme}.webp`)}"><img src="${url(`screenshots/${s.name}-${theme}.webp`)}" width="${s.width}" height="${s.height}" alt="${esc(s.alt)}" loading="lazy"></a>`).join('')}
     <figcaption>${esc(s.caption)}</figcaption></figure>`)
-  return `<section class="band"><div class="wrap"><h2>The dashboard</h2><p class="lead">The real thing, with example data.</p><div class="shots">${figures.join('')}</div></div></section>`
+  return `<section class="band"><div class="wrap"><h2>The dashboard</h2><p class="lead">Real screens, with example data. Open one to see it in full size.</p><div class="shots">${figures.join('')}</div></div></section>`
 }
 
 export const home = () => ({

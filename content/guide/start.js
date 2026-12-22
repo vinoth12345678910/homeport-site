@@ -28,10 +28,17 @@ ${code('homeport up --bind 0.0.0.0')}
 ${code('homeport up --bind 0.0.0.0 --allowed-hosts 203.0.113.7')}
 <p>Without a ${to('domain', 'domain')} this is plain HTTP. Passwords cross the network unencrypted, so use it on a network you trust.</p>
 ${h2('options', 'Other options')}
-${code(`homeport up --port 8080          # another port
-homeport up --http-port 80       # also open the built-in nginx, for a domain without Cloudflare
-homeport status                  # is it running, and who am I
-homeport down                    # stop it, keep the data`)}`,
+${code(`# another port
+homeport up --port 8080
+
+# also open the built-in nginx, for a domain without Cloudflare
+homeport up --http-port 80
+
+# is it running, and who am I
+homeport status
+
+# stop it, keep the data
+homeport down`)}`,
 }
 
 export const owner = {

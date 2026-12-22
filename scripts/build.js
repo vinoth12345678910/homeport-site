@@ -21,7 +21,7 @@ const words = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' ').rep
 function searchIndex() {
   const pages = guide.flatMap((page) => {
     const [intro, ...parts] = page.body.split(/(?=<h2 id=)/)
-    const top = { title: page.title, where: 'Guide', path: `guide/${page.slug}/`, text: words(`${page.summary} ${intro}`) }
+    const top = { title: page.title, where: 'Guide', path: `guide/${page.slug}/`, text: words(`${page.slug} ${page.summary} ${intro}`) }
     return [top, ...parts.map((part) => {
       const [, id, title] = /<h2 id="([^"]+)">(.*?)<\/h2>/.exec(part)
       return { title: words(title), where: `Guide, ${page.title}`, path: `guide/${page.slug}/#${id}`, text: words(part) }

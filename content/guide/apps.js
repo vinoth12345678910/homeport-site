@@ -37,13 +37,20 @@ ${code('homeport deploy https://github.com/you/my-shop --env-file .env')}
 <p>Homeport saves them first, encrypted, and then deploys. Each value has to fit on one line. Keep that file out of your repository: a leaked secret stops the deploy.</p>
 <p>The import page in the dashboard has the same thing: paste a whole <code>.env</code> into a name field, or drop the file on the box.</p>
 <p>Later, one at a time:</p>
-${code(`homeport env my-shop                          # names only, values are never shown
+${code(`# names only, values are never shown
+homeport env my-shop
+
 homeport env my-shop set LOG_LEVEL=info
 homeport env my-shop del LOG_LEVEL
-homeport deploy my-shop                       # a change needs a deploy`)}
+
+# a change needs a deploy
+homeport deploy my-shop`)}
 ${h2('again', 'Deploy again')}
-${code(`homeport deploy my-shop                       # the branch main
-homeport deploy my-shop --branch new-cart     # any other branch becomes a preview`)}
+${code(`# the branch main
+homeport deploy my-shop
+
+# any other branch becomes a preview
+homeport deploy my-shop --branch new-cart`)}
 ${note('<p>If your production branch is not called <code>main</code>, name it each time: <code>--branch master</code>. The CLI uses <code>main</code> when you leave it out.</p>')}
 ${h2('github', 'Private repositories and automatic deploys')}
 <p>Once, an owner makes an OAuth app on GitHub (Settings, Developer settings, OAuth Apps), ticks <strong>Enable Device Flow</strong>, and saves its Client ID:</p>
@@ -78,7 +85,7 @@ ${h2('cloudflare', 'With Cloudflare')}
 <li>Make an API token with <strong>Account, Cloudflare Tunnel, Edit</strong> and <strong>Zone, DNS, Edit</strong>.</li>
 <li>Connect it. The command asks for the token:</li>
 </ol>
-${code('homeport domain cloudflare mycompany.com\nhomeport domain                               # shows how it is going')}
+${code('homeport domain cloudflare mycompany.com\n\n# shows how it is going\nhomeport domain')}
 <p>In the dashboard: Admin, <strong>Domain</strong>. Homeport makes one tunnel and one wildcard DNS record. It never overwrites a DNS record it did not make.</p>
 ${h2('nginx', 'With your own DNS')}
 <p>Point <code>*.mycompany.com</code> at the server, open port 80, and tell Homeport the name:</p>
