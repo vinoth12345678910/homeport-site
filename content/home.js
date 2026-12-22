@@ -55,14 +55,14 @@ function screenshots() {
 }
 
 export const home = () => ({
-  title: 'Homeport: deploy apps to your own server',
+  title: 'Homeport: Build. Deploy. Host.',
   description: 'Homeport builds your GitHub repositories with Docker on one server you own, checks each new version, and rolls back when it breaks.',
   className: 'front',
   body: `
 <section class="hero"><div class="wrap">
   <div>
-    <h1>Your apps, on your own server.</h1>
-    <p>Give Homeport a GitHub repository. It builds it with Docker, checks that it answers, and only then puts it live. If it breaks later, the version before comes back.</p>
+    <h1>Build. Deploy. Host.</h1>
+    <p>Your apps, on your own server. Give Homeport a GitHub repository. It builds it with Docker, checks that it answers, and only then puts it live. If it breaks later, the version before comes back.</p>
     ${code(`npm install -g ${config.packageName}\nhomeport up\nhomeport deploy https://github.com/you/repo`, { label: 'Install and deploy' })}
     <p class="needs">You need Docker and Node.js 18 or newer, on macOS or Linux.</p>
     <div class="actions"><a class="button main" href="${url('guide/')}">Read the guide ${icon('arrow')}</a><a class="button" href="${url('api/')}">API reference</a></div>
