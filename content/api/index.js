@@ -24,5 +24,5 @@ export const commonErrors = [
   { status: 403, message: 'Your role (viewer) cannot do this' },
   { status: 404, message: 'App not found', when: 'Also when the app exists but you cannot reach it.' },
   { status: 428, message: 'Enter your password to continue', when: 'See <a href="#confirm">Confirm again</a>.' },
-  { status: 429, message: 'Too many requests', when: 'More than 60 calls in a minute from one address.' },
+  { status: 429, message: 'Too many requests', when: 'More than 300 calls in a minute. Before sign-in: 60 from one address.' },
 ]

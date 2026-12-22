@@ -38,7 +38,6 @@ const features = [
 const limits = [
   '<strong>One server.</strong> There is no cluster and no automatic scaling.',
   '<strong>Docker is required,</strong> and your repository needs a Dockerfile. Code comes from GitHub only.',
-  '<strong>macOS and Linux</strong> for version 1. Windows is not supported yet.',
   '<strong>A short gap on a normal deploy.</strong> The new version is tested first, then it replaces the old one. For that moment the app does not answer.',
   '<strong>Canary looks at health checks,</strong> not at how real visitors fare.',
   '<strong>Apps share one machine.</strong> Use it with people you trust, not to run code from strangers.',
@@ -64,7 +63,7 @@ export const home = () => ({
     <h1>Build. Deploy. Host.</h1>
     <p>Your apps, on your own server. Give Homeport a GitHub repository. It builds it with Docker, checks that it answers, and only then puts it live. If it breaks later, the version before comes back.</p>
     ${code(`npm install -g ${config.packageName}\nhomeport up\nhomeport deploy https://github.com/you/repo`, { label: 'Install and deploy' })}
-    <p class="needs">You need Docker and Node.js 18 or newer, on macOS or Linux.</p>
+    <p class="needs">You need Docker and Node.js 18 or newer, on macOS, Linux or Windows.</p>
     <div class="actions"><a class="button main" href="${url('guide/')}">Read the guide ${icon('arrow')}</a><a class="button" href="${url('api/')}">API reference</a></div>
   </div>
   ${mark()}
@@ -75,7 +74,7 @@ export const home = () => ({
   <p class="lead">The old version keeps serving while the new one is built and tested.</p>
   <ol class="voyage">${steps.map(([name, text]) => `<li><strong>${name}</strong><p>${text}</p></li>`).join('')}</ol>
   <div class="outcomes">
-    <div class="outcome">${icon('check')}<div><strong>It answers: it goes live</strong><p>Homeport keeps asking every 60 seconds. After 5 failures in a row it goes back to the version before.</p></div></div>
+    <div class="outcome">${icon('check')}<div><strong>It answers: it goes live</strong><p>Homeport keeps asking every 30 seconds. After 5 failures in a row it goes back to the version before.</p></div></div>
     <div class="outcome bad">${icon('undo')}<div><strong>It does not: nothing changes</strong><p>The old version stays live, and you see at which step it failed and why.</p></div></div>
   </div>
 </div></section>

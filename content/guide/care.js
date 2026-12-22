@@ -13,7 +13,7 @@ ${code('# to the version before this one\nhomeport rollback my-shop')}
 <p>You can return to any earlier production version whose image is still on the server. Homeport keeps the newest five builds of an app, and always the live and the previous one.</p>
 ${h2('automatic', 'When Homeport goes back by itself')}
 <ul>
-<li>It asks each app every 60 seconds if it is well.</li>
+<li>It asks each app every 30 seconds if it is well.</li>
 <li>After 5 failures in a row it goes back to the version before.</li>
 <li>After 3 rollbacks in half an hour it waits, so a broken app does not go round in circles.</li>
 </ul>

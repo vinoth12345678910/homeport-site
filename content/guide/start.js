@@ -11,7 +11,7 @@ export const install = {
   body: `
 ${h2('need', 'What you need')}
 <ul>
-<li>A computer with <strong>macOS or Linux</strong>. A laptop is fine to try it.</li>
+<li>A computer with <strong>macOS, Linux or Windows</strong>. A laptop is fine to try it.</li>
 <li><strong>Docker</strong>, running.</li>
 <li><strong>Node.js 18</strong> or newer.</li>
 </ul>
