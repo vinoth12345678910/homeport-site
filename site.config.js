@@ -6,7 +6,7 @@ export default {
   serverUrl: 'http://localhost:3000',
 
   // The folder the site is served from: '/' for its own domain, '/homeport-site/' for a project page.
-  base: '/',
+  base: '/homeport-site/',
 
   // The source repository. Leave it empty and no link is shown.
   repositoryUrl: '',
