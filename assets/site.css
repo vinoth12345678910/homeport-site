@@ -92,8 +92,10 @@ main:focus { outline: none; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
 .top nav a[aria-current] { box-shadow: inset 0 -2px var(--teal); }
 .tools { margin-left: auto; display: flex; gap: .5rem; }
-.tools button { display: flex; align-items: center; gap: .5rem; height: 2.25rem; padding: 0 .625rem; border: 1px solid var(--control); border-radius: 4px; color: var(--muted); font-size: .875rem; }
-.tools button:hover { background: var(--hover); color: var(--ink); }
+.tools button, .tools .github { display: flex; align-items: center; gap: .5rem; height: 2.25rem; padding: 0 .625rem; border: 1px solid var(--control); border-radius: 4px; color: var(--muted); font-size: .875rem; }
+.tools button:hover, .tools .github:hover { background: var(--hover); color: var(--ink); }
+.tools .github { text-decoration: none; font-weight: 500; }
+.github-mark { width: 1rem; height: 1rem; flex: none; }
 kbd { font-size: .75rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .375rem; }
 .theme .icon:last-child, .dark .theme .icon:first-child { display: none; }
 .dark .theme .icon:last-child { display: block; }
@@ -273,13 +275,16 @@ tbody tr { border-top: 1px solid var(--line-soft); }
 @media (max-width: 40rem) {
   .top { gap: 1rem; padding: 0 1rem; }
   .top nav { gap: .875rem; }
-  .search-open span, .search-open kbd { display: none; }
+  .search-open span, .search-open kbd, .github span { display: none; }
   .contents a { grid-template-columns: 2rem minmax(0, 1fr); }
   .contents span:last-child { grid-column: 2; }
   .page-head { padding-top: 2rem; padding-bottom: 1.5rem; }
 }
 @media (max-width: 24rem) {
   .logo-tile { display: none; }
+  .top { gap: .625rem; }
+  .tools { gap: 0; }
+  .tools button, .tools .github { padding: 0 .4375rem; border-color: transparent; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

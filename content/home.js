@@ -1,5 +1,5 @@
 import config from '../site.config.js'
-import { code, esc, icon, table, url } from '../lib/html.js'
+import { code, esc, githubMark, icon, table, url } from '../lib/html.js'
 import { mark } from '../lib/logo.js'
 import { guide } from './guide/index.js'
 import { contents } from './guide/parts.js'
@@ -64,7 +64,7 @@ export const home = () => ({
     <p>Your apps, on your own server. Give Homeport a GitHub repository. It builds it with Docker, checks that it answers, and only then puts it live. If it breaks later, the version before comes back.</p>
     ${code(`npm install -g ${config.packageName}\nhomeport up\nhomeport deploy https://github.com/you/repo`, { label: 'Install and deploy' })}
     <p class="needs">You need Docker and Node.js 18 or newer, on macOS, Linux or Windows.</p>
-    <div class="actions"><a class="button main" href="${url('guide/')}">Read the guide ${icon('arrow')}</a><a class="button" href="${url('api/')}">API reference</a></div>
+    <div class="actions"><a class="button main" href="${url('guide/')}">Read the guide ${icon('arrow')}</a><a class="button" href="${url('api/')}">API reference</a>${config.repositoryUrl ? `<a class="button" href="${config.repositoryUrl}">${githubMark} See on GitHub</a>` : ''}</div>
   </div>
   ${mark()}
 </div></section>

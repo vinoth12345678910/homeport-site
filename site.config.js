@@ -9,7 +9,7 @@ export default {
   base: '/homeport-site/',
 
   // The source repository. Leave it empty and no link is shown.
-  repositoryUrl: '',
+  repositoryUrl: 'https://github.com/vinoth12345678910/Homeport',
 
   // Pictures of the real dashboard for the front page, each in dark and light: screenshots/<name>-dark.webp and
   // screenshots/<name>-light.webp. While the list is empty, the front page has no pictures section.
