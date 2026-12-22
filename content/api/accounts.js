@@ -14,7 +14,7 @@ export default {
       path: '/auth/register',
       auth: 'none',
       who: 'Anyone with the setup code, once',
-      text: '<p>The first account on a new server becomes the owner. It needs the setup code, which only somebody on that machine can read. The code stops working once the owner exists.</p><p>The answer also holds your personal API key. It is shown only here.</p>',
+      text: '<p>The first account on a new server becomes the owner. It needs the setup code, which only somebody on that machine can read. The code stops working once the owner exists.</p>',
       params: [
         ['username', 'text', true, 'The name you sign in with.'],
         ['email', 'text', true, 'Also works at sign-in.'],
@@ -26,8 +26,8 @@ export default {
         title: 'Owner created',
         body: { username: 'maya', email: 'maya@example.com', password: '{{password}}', setup_code: '{{setup_code}}' },
         status: 201,
-        response: { accessToken: jwt, apiKey: like('5f0c9a...'), user: { id: 1, username: 'maya', email: 'maya@example.com', role: 'owner' } },
-        save: { owner_token: 'accessToken', owner_key: 'apiKey' },
+        response: { accessToken: jwt, user: { id: 1, username: 'maya', email: 'maya@example.com', role: 'owner' } },
+        save: { owner_token: 'accessToken' },
       }],
       errorsFirst: true,
       errors: [

@@ -89,8 +89,8 @@ ${note('<p>Did somebody send you such a link? Press <strong>Deny</strong>. If yo
 ${h2('scripts', 'In scripts and CI')}
 <p>Set these two variables. No sign-in is needed.</p>
 ${code(`export HOMEPORT_URL=${server}\nexport HOMEPORT_API_KEY=your-key\nhomeport deploy my-shop`)}
-<p>The server key is full owner access, like a root password. Do not put it in a repository. <code>homeport rotate-key</code>, run on the server, replaces it.</p>
-<p>To see the key: <code>docker exec homeport cat /data/data/secrets.json</code>.</p>`,
+<p>Use your own key: make one in the dashboard, Settings, API key. The server key also works. It is full owner access, like a root password. Do not put it in a repository. <code>homeport rotate-key</code>, run on the server, replaces it.</p>
+<p>To see the server key: <code>docker exec homeport cat /data/data/secrets.json</code>.</p>`,
 }
 
 export const dashboard = {

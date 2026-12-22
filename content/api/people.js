@@ -68,7 +68,7 @@ const invites = {
         title: 'Joined',
         body: { username: 'dana', email: 'dana@example.com', password: '{{password}}', invite: '{{invite_token}}' },
         status: 201,
-        response: { accessToken: like('eyJhbGciOiJIUzI1NiIs...'), apiKey: like('c41d7e...'), user: { id: 3, username: 'dana', email: 'dana@example.com', role: 'developer' } },
+        response: { accessToken: like('eyJhbGciOiJIUzI1NiIs...'), user: { id: 3, username: 'dana', email: 'dana@example.com', role: 'developer' } },
         save: { developer_token: 'accessToken', dana: 'user.id' },
       }],
       errors: [

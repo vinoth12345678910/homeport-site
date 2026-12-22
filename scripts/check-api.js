@@ -125,6 +125,7 @@ const setups = {
   nextPhoneCode: newPhoneCode,
   async phoneCodesOnThenCode() { await setups.phoneCodesOn(); await newPhoneCode() },
   async phoneCodesOff() { await call('POST', '/auth/2fa/disable', { password: vars.password, code: phone.backup.pop() }) },
+  async confirmAgain() { vars.confirm_token = (await call('POST', '/auth/confirm', { password: vars.password })).token },
   async secondCliCode() { vars.device_code = (await call('POST', '/auth/cli/start', { device: 'another' }, null)).device_code },
   async backToSolo() {
     await call('DELETE', '/invites/1', undefined, 'key')

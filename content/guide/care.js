@@ -68,7 +68,7 @@ ${table('When you confirm again', ['Action', 'How often'], [
     ['Make somebody an owner', 'Every time'],
     ['Turn off phone codes for somebody', 'Every time'],
   ])}
-<p>The two hours count for each session. The CLI asks too. API keys are never asked, so guard them well. See ${api('confirm', 'how it works in the API')}.</p>`,
+<p>The two hours count for each session. The CLI asks too. A personal API key cannot do these things at all. The server key can, and is never asked, so guard it well. See ${api('confirm', 'how it works in the API')}.</p>`,
 }
 
 const run = 'docker run --rm -v homeport-data:/data -v "$PWD":/backup alpine'

@@ -8,7 +8,7 @@ export default {
 <li><strong>Once every two hours in each session:</strong> delete an app, export variables, invite or remove people, change roles, rotate the encryption key, change the domain, Cloudflare or GitHub settings, and link the server to a central account service.</li>
 <li><strong>Every time:</strong> make somebody an owner, and turn off somebody's phone codes.</li>
 </ul>
-<p>API keys have no session, so they are never asked.</p>`,
+<p>A personal API key cannot do these calls: it gets status 403. The server key is never asked. See <a href="#keys">API keys</a>.</p>`,
   calls: [
     {
       id: 'confirm-asked',
@@ -40,7 +40,7 @@ export default {
       ],
       errors: [
         { status: 400, message: 'Your password is not right', try: { body: { password: 'not-the-password' } } },
-        { status: 400, message: 'API keys do not need to confirm', try: { auth: 'key', body: { password: '{{password}}' } } },
+        { status: 400, message: 'An API key cannot confirm. Sign in with your own account.', try: { auth: 'key', body: { password: '{{password}}' } } },
         { status: 403, message: 'That code is not right, or it was already used. Wait for a new one on your phone and try again.', when: 'Phone codes are on and the code is wrong.', unchecked: 'the same check as at sign-in, tested there' },
         { status: 429, message: 'Too many wrong passwords. Wait 15 minutes and try again.', unchecked: 'needs 50 wrong passwords' },
       ],
